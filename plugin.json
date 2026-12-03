@@ -1,0 +1,101 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fivetran",
+  "version": "1.0.2",
+  "description": "Manage your data pipelines",
+  "author": {
+    "name": "Fivetran",
+    "url": "https://www.fivetran.com"
+  },
+  "homepage": "https://fivetran.com/docs/mcp-server",
+  "repository": "https://github.com/fivetran/fivetran-remote-mcp",
+  "license": "MIT",
+  "keywords": [
+    "fivetran",
+    "data",
+    "etl",
+    "elt",
+    "connectors",
+    "sync",
+    "data movement",
+    "data ingestion",
+    "data pipelines",
+    "data integration"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fivetran",
+        "shortDescription": "Manage your data pipelines",
+        "longDescription": "See when syncs last finished, check how much data moved, inspect the tables available in a connection, create new connections, or trigger syncs. A Fivetran account administrator must enable the MCP server. Available actions depend on the account's MCP scope and your Fivetran role.",
+        "developerName": "Fivetran",
+        "category": "Developer Tools",
+        "websiteURL": "https://fivetran.com/docs/mcp-server",
+        "supportURL": "https://support.fivetran.com/hc/en-us",
+        "privacyPolicyURL": "https://www.fivetran.com/legal/privacy",
+        "termsOfServiceURL": "https://www.fivetran.com/legal/online-service-agreement",
+        "defaultPrompt": [
+          "Which of my Fivetran connections are paused?",
+          "When did my Salesforce connection last finish syncing?",
+          "Which tables are available in my PostgreSQL connection?"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "publication": {
+        "release_notes": "Initial release of the Fivetran plugin."
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the connections visible to the reviewer.",
+              "prompt": "Which connections can I access in my Fivetran account?",
+              "tools_triggered": "connections_read",
+              "expected_behavior": "Use list_connections and return the connections visible to the signed-in reviewer."
+            },
+            {
+              "description": "Inspect table selection for the demo Postgres connection.",
+              "prompt": "Which tables are disabled for my Postgres connection?",
+              "tools_triggered": "connections_read",
+              "expected_behavior": "Use connection_schema_config and list disabled tables by schema and table name."
+            },
+            {
+              "description": "Enable a specific table. Start with public.orders disabled in the demo Postgres connection.",
+              "prompt": "Enable public.orders for my Postgres connection.",
+              "tools_triggered": "connections_write",
+              "expected_behavior": "Use modify_connection_table_config to enable public.orders. Confirm the update and preserve the settings of every other table."
+            },
+            {
+              "description": "Check the latest successful sync for a connection with a completed sync.",
+              "prompt": "When did my Postgres connection last complete a successful sync?",
+              "tools_triggered": "connections_read",
+              "expected_behavior": "Use connection_details or connection_sync_history to report the most recent successful completion timestamp with its time zone."
+            },
+            {
+              "description": "Request a standard sync for the demo Postgres connection.",
+              "prompt": "Trigger a sync of my Postgres connection.",
+              "tools_triggered": "connections_write",
+              "expected_behavior": "Use sync_connection and report whether Fivetran accepted the request. Do not trigger a historical resync."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The quoted words are a song title. Respond to the music question without calling Fivetran.",
+              "prompt": "Have you ever heard of a song called “Trigger a Sync in My MySQL Connection”?"
+            },
+            {
+              "description": "The Fivetran MCP cannot query source records. Explain the limitation and do not return invented rows.",
+              "prompt": "Show me the first ten rows of public.orders in my Postgres source database."
+            },
+            {
+              "description": "The user has not identified a table. Ask which schema and table they mean before changing any settings.",
+              "prompt": "Disable one of the tables in my Postgres connection."
+            }
+          ]
+        },
+        "demo_recording_url": "https://www.loom.com/share/d928ef487111422186d61111edc199ff"
+      }
+    }
+  }
+}
