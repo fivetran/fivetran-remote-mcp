@@ -10,7 +10,10 @@
             "type": "oauth",
             "client": {
               "mode": "dcr"
-            }
+            },
+            "authorizationUrl": "https://fivetran.com/oauth/authorize",
+            "tokenUrl": "https://fivetran.com/oauth/token",
+            "registrationUrl": "https://fivetran.com/oauth/register"
           }
         }
       }
