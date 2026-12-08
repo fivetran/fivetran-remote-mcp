@@ -27,7 +27,7 @@
       "interface": {
         "displayName": "Fivetran",
         "shortDescription": "Connect to your data",
-        "longDescription": "See when syncs last finished, check how much data moved, inspect the tables available in a connection, create new connections, or trigger syncs. A Fivetran account administrator must enable the MCP server. Available actions depend on the account's MCP scope and your Fivetran role.",
+        "longDescription": "Create connections to your data sources, check how much data moved, inspect the tables available in a connection, trigger syncs, and more. A Fivetran account administrator must enable the MCP server. Available actions depend on the account's MCP scope and your Fivetran role.",
         "developerName": "Fivetran",
         "category": "Developer Tools",
         "websiteURL": "https://fivetran.com/docs/mcp-server",
